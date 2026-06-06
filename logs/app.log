@@ -1,0 +1,10 @@
+2026-05-30 18:50:57 | INFO     | __main__ | 로깅 초기화 완료 (DEBUG=True)
+2026-05-30 18:50:57 | INFO     | __main__ | Streamlit 대시보드 시작
+2026-05-30 21:58:01 | INFO     | __main__ | 로깅 초기화 완료 (DEBUG=False)
+2026-05-30 21:58:02 | INFO     | api | 액세스 토큰 발급 요청 중... (모의: True)
+2026-05-30 21:58:02 | INFO     | httpx | HTTP Request: POST https://openapivts.koreainvestment.com:29443/oauth2/tokenP "HTTP/1.1 200 OK"
+2026-05-30 21:58:02 | INFO     | api | 토큰 발급 성공 (만료: 2026-05-31 21:58:02)
+2026-05-31 18:28:46 | INFO     | __main__ | 로깅 초기화 완료 (DEBUG=False)
+2026-05-31 18:28:52 | INFO     | api | 액세스 토큰 발급 요청 중... (모의: True)
+2026-05-31 18:28:53 | INFO     | httpx | HTTP Request: POST https://openapivts.koreainvestment.com:29443/oauth2/tokenP "HTTP/1.1 200 OK"
+2026-05-31 18:28:53 | INFO     | api | 토큰 발급 성공 (만료: 2026-06-01 18:28:53)

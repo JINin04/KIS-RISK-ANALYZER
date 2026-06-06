@@ -1,0 +1,70 @@
+version: 1
+disable_existing_loggers: false
+
+# ─────────────────────────────────────────────
+# 포맷 정의
+# ─────────────────────────────────────────────
+formatters:
+  standard:
+    format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+
+  simple:
+    format: "%(levelname)s | %(message)s"
+
+# ─────────────────────────────────────────────
+# 핸들러 정의
+# ─────────────────────────────────────────────
+handlers:
+  # 터미널 출력
+  console:
+    class: logging.StreamHandler
+    level: DEBUG
+    formatter: simple
+    stream: ext://sys.stdout
+
+  # 파일 출력 (자동 로테이션)
+  file:
+    class: logging.handlers.RotatingFileHandler
+    level: INFO
+    formatter: standard
+    filename: logs/app.log
+    maxBytes: 5242880   # 5MB
+    backupCount: 3
+    encoding: utf-8
+
+# ─────────────────────────────────────────────
+# 모듈별 로거
+# ─────────────────────────────────────────────
+loggers:
+  api:
+    level: DEBUG
+    handlers: [console, file]
+    propagate: false
+
+  core:
+    level: DEBUG
+    handlers: [console, file]
+    propagate: false
+
+  data:
+    level: DEBUG
+    handlers: [console, file]
+    propagate: false
+
+  ui:
+    level: INFO
+    handlers: [console, file]
+    propagate: false
+
+  predict:
+    level: INFO
+    handlers: [console, file]
+    propagate: false
+
+# ─────────────────────────────────────────────
+# 루트 로거 (위에서 처리 안 된 나머지)
+# ─────────────────────────────────────────────
+root:
+  level: INFO
+  handlers: [console, file]
